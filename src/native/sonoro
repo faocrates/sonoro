@@ -1,0 +1,12 @@
+#!/bin/sh
+
+APP_HOME="$(cd "$(dirname "$0")/.." && pwd)" || exit 1
+LIB_DIR="$APP_HOME/lib"
+
+exec "$APP_HOME/bin/java" \
+    -Dfile.encoding=UTF-8 \
+    -Djava.library.path="$LIB_DIR" \
+    --enable-native-access=ALL-UNNAMED,javafx.graphics,javafx.web \
+    --add-modules javafx.controls,javafx.fxml,javafx.web,javafx.media \
+    -classpath "$LIB_DIR/*" \
+    uk.co.connectina.sonoro.Main "$@"

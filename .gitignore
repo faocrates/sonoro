@@ -1,0 +1,10 @@
+/.gradle/
+/.idea/
+/build/
+/install/
+**/*.zip
+**/*.jar
+**/*.AppImage
+**/*.AppImage.zsync
+**/*.xcf
+src/native/release-output
