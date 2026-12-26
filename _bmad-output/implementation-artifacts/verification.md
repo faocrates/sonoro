@@ -23,3 +23,15 @@ Settings now shows the translated text label beside the icon. The About artwork 
 - The actual Gradle 9.9.2 `prepareReleaseLibs -Pversion=1.0.0` attempt could not run because the wrapper distribution download was blocked (network unreachable). The environment lacks a full JDK 25/appropriate JavaFX SDK, appimagetool, Windows/MinGW-w64 and Inno Setup. No real production release JARs, linked runtime, AppImage, Windows launcher EXE or installer were generated or tested. Do not regard the mocks as package certification.
 - The old launcher EXE and COFF resource were removed; Sonoro's original ICO and RC source remain. Installer script calls the native build script to generate fresh Windows binaries. Existing GPL licence and application version retained.
 - Run the real dual-platform build and hardware smoke checks in [the native release workflow](../../src/native/new-build-process.md).
+
+## 26 December 2026 — dependency maintenance and compact object headers
+
+- Updated the Gradle wrapper distribution to 9.9.4, Log4j API and Core to 2.25.6 LTS, and JaCoCo to 0.8.16. JUnit 6.1.3 and Foojay resolver 1.0.0 are retained. No change to Java, local JavaFX SDK selection or the application version.
+- Enabled compact object headers explicitly (`-XX:+UseCompactObjectHeaders`) for the application JVM in Gradle run/runSonoro and all three native launcher sources. The Windows installer already compiles the current C source. Gradle daemon/test JVM settings were not changed.
+- 11/11 packaging regression tests passed, including the new cross-launcher configuration assertion and the simulated Linux launch argument check. Linux shell syntax check passed. The Gradle wrapper download failed with network unreachable; actual dependency resolution, application build, real JDK 25 flag verification and native Windows compilation remain to be checked on the development/build hosts.
+
+## 26 December 2026 — Picondo-style CI static analysis
+
+- Configured SpotBugs Gradle plugin 6.5.15 / engine 4.10.2 and PMD 7.29.0 using the same focused reliability rules and report conventions as Picondo. The analyzers are build-only and findings remain advisory; the Sonoro application version in the replacement build file follows the previously delivered 1.0.2 baseline. Existing SSH checkout, release staging, JUnit, JaCoCo and compact headers are preserved.
+- Added a report verifier and 12 synthetic regression tests: all 12 passed, including valid reports with findings/low coverage, clean reports, missing or skipped tests, failed tests, missing/empty coverage, analyzer and missing-class errors, malformed XML and missing HTML. Rule configuration XML parsed and matched the supplied Picondo rules. No real analysis report or warning count is claimed.
+- A real `./gradlew clean build jacocoTestReport spotbugsMain pmdMain --no-daemon` attempt failed at Gradle distribution download because network access was unavailable. Actual analyzer resolution, Java 25 bytecode analysis and Jenkins dashboard publication on sanjivani remain to be validated.

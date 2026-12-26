@@ -25,6 +25,8 @@ import java.time.format.DateTimeFormatter
 plugins {
     application
     jacoco
+    pmd
+    id("com.github.spotbugs") version "6.5.15"
 }
 
 group = "uk.co.connectina"
@@ -172,3 +174,47 @@ tasks.register("prepareReleaseLibs") {
     }
 }
 
+// Advisory production-code reliability analysis, aligned with Picondo.
+spotbugs {
+    toolVersion.set("4.10.2")
+    ignoreFailures.set(true)
+    effort.set(com.github.spotbugs.snom.Effort.MAX)
+    reportLevel.set(com.github.spotbugs.snom.Confidence.LOW)
+    includeFilter.set(file("config/spotbugs/reliability-inclusions.xml"))
+}
+
+tasks.named<com.github.spotbugs.snom.SpotBugsTask>("spotbugsMain") {
+    reports.create("html") {
+        required.set(true)
+        outputLocation.set(layout.buildDirectory.file("reports/spotbugs/main.html"))
+        setStylesheet("fancy-hist.xsl")
+    }
+    reports.maybeCreate("xml").apply {
+        required.set(true)
+        outputLocation.set(layout.buildDirectory.file("reports/spotbugs/main.xml"))
+    }
+}
+
+pmd {
+    toolVersion = "7.29.0"
+    isIgnoreFailures = true
+    ruleSets = emptyList()
+    ruleSetFiles = files("config/pmd/reliability.xml")
+}
+
+tasks.named<Pmd>("pmdMain") {
+    val jdk = javaToolchains.launcherFor(java.toolchain)
+    classpath = files(classpath, jdk.map {
+        it.metadata.installationPath.file("lib/jrt-fs.jar")
+    })
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
+    }
+}
+
+tasks.register("staticAnalysis") {
+    group = "verification"
+    description = "Generate advisory production-code SpotBugs and PMD reports."
+    dependsOn("spotbugsMain", "pmdMain")
+}

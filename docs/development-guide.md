@@ -1,20 +1,38 @@
 # Development and release guide
 
 ## Development
-Install JDK 25 and matching platform JavaFX SDK (Main declares 25.3); set `PATH_TO_FX` to SDK lib or `-PjavafxLibPath=/path/to/lib` (default /opt/javafx/lib). Gradle 9.9.2 wrapper; Maven Central for Log4j 2.25.5 and JUnit 6.1.3. JavaFX compileOnly/testImplementation local jars; application module path and native access flags configured explicitly. No OpenJFX Gradle plugin. Use `gradlew.bat` on Windows.
+Install JDK 25 and matching platform JavaFX SDK (Main declares 25.3); set `PATH_TO_FX` to SDK lib or `-PjavafxLibPath=/path/to/lib` (default /opt/javafx/lib). Gradle 9.9.4 wrapper; Maven Central for Log4j 2.25.6 LTS and JUnit 6.1.3. JaCoCo 0.8.16. JavaFX compileOnly/testImplementation local jars; application module path and native access flags configured explicitly. No OpenJFX Gradle plugin. Use `gradlew.bat` on Windows.
 
 ```sh
 ./gradlew clean compileJava --warning-mode all
 ./gradlew run --warning-mode all
 ./gradlew runSonoro --warning-mode all
 ./gradlew test jacocoTestReport
+./gradlew staticAnalysis
 ./gradlew clean build jacocoTestReport prepareReleaseLibs -Pversion=1.0.0
 ```
+
+Both Gradle run tasks inherit the application JVM arguments, including explicit `-XX:+UseCompactObjectHeaders`. The Linux and Windows native launchers use the same setting. Java 25 normally defaults to disabled compact headers; the explicit option enables this memory optimisation consistently.
 
 Reports: build/test-results/test, build/reports/tests/test, build/reports/jacoco/test. No enforced coverage threshold. Release task copies sonoro.jar plus Log4j API/core into src/native/release-libs, removes obsolete JARs, excludes JavaFX and JSObject jars and creates SHA256SUMS covering precisely the staged JARs. Both native packagers verify those bytes and the embedded release version using the same Java source-file helper. Snapshot artifact version is base version-date-build; generated version.properties exposes app.version, app.date (dd-MM-yyyy), app.build (BUILD_NUMBER or 0), Main reads with fallback. Release version overrides base through -Pversion. Jar manifest includes implementation metadata.
 
 ## CI
-Jenkins uses named JDK-25, PATH_TO_FX=$HOME/.sonoro/lib, branch main by default, GitHub credential ID (not secret value). SNAPSHOT/RELEASE parameters; validate numeric x.y.z release; clean build/test/coverage/release JAR staging. Archives/fingerprints JARs and SHA256SUMS, reports JUnit and coverage; disables concurrent builds; retains 20 builds/10 artifacts. Does not build or upload native installers in shown pipeline.
+Jenkins uses named JDK-25, PATH_TO_FX=$HOME/.sonoro/lib, branch main by default, SSH checkout at `git@github.com:faocrates/sonoro.git` using the dedicated Jenkins SSH credential ID `sonoro-github-ssh` (not a secret value). Use the same URL/credential for the job's Pipeline from SCM configuration; `skipDefaultCheckout()` retains only the explicit workspace checkout. Configure only the intended SCM polling trigger in the job. SNAPSHOT/RELEASE parameters; validate numeric x.y.z release; clean build/test/coverage/release JAR staging. Archives/fingerprints JARs and SHA256SUMS, reports JUnit and coverage; disables concurrent builds; retains 20 builds/10 artifacts. Does not build or upload native installers in shown pipeline.
+
+## Static analysis and CI quality reports
+
+The Gradle build uses the same focused reliability analysis as Picondo: SpotBugs Gradle plugin 6.5.15 / engine 4.10.2 and PMD 7.29.0. The configuration is in `config/spotbugs/reliability-inclusions.xml` and `config/pmd/reliability.xml`. Both tools are build-only dependencies. Findings are advisory, not a fixed warning-count gate.
+
+Local equivalent of the CI checks (JDK 25, platform JavaFX SDK and Python 3):
+
+```sh
+./gradlew clean build jacocoTestReport spotbugsMain pmdMain --no-daemon
+python3 scripts/verify-quality-reports.py
+```
+
+The named `staticAnalysis` task generates the production-code reports alone. The HTML and XML output for the main sources is under `build/reports/spotbugs/main.{html,xml}` and `build/reports/pmd/main.{html,xml}`. The full Gradle build also runs the standard analysis tasks wired into its check lifecycle. Jenkins publishes JUnit, JaCoCo, SpotBugs and PMD; the latter two use Warnings Next Generation. The agent must have Python 3, already used by Picondo CI. Sonoro's current unit tests are headless; no virtual display is added.
+
+Jenkins cleans prior reports before preflight and preserves raw reports in the build-stage post action. The report verifier requires all four existing unit-test suites to run without skips or failures, valid nonempty JaCoCo counters, valid XML and HTML analysis reports and no analyzer/configuration errors or unresolved SpotBugs classes. It permits low coverage and any number of advisory findings. It checks the reports before dashboard publication and artifact archiving; failed/unstable builds do not progress to release artifact archiving. Run its isolated fixture tests with `python3 scripts/test_verify_quality_reports.py`.
 
 ## Native release (Linux + Windows)
 

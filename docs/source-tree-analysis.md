@@ -21,7 +21,9 @@
 | src/test/resources/audio/speech-like-10db-10sec.wav | Speech-like regression fixture |
 | src/native | Linux/Windows launchers, native launcher C/resources and compiler script; shared release-libs JARs and SHA256SUMS; appimage/ and windows-installer/ platform builders; shared release verifier and native headless regression tests |
 | build.gradle.kts / settings.gradle.kts / gradle/wrapper | Build and version configuration |
-| Jenkinsfile | Checkout, build/test, archive and reports |
+| Jenkinsfile | SSH checkout, build/test, quality gate, dashboards and archive |
+| config/spotbugs/ and config/pmd/ | Focused Picondo-style reliability filters and rules |
+| scripts/verify-quality-reports.py and scripts/test_verify_quality_reports.py | Report completeness validator and isolated regression fixtures |
 | README.md / LICENSE.md | Product instructions and license |
 | build/ | Generated output; not authoritative source |
 

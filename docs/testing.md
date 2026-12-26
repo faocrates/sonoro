@@ -24,3 +24,7 @@ WAV nominal 10 dB is integrated property; test broad sanity envelope, not proof 
 ## Native packaging checks
 
 Run `python3 src/native/tests/test-packaging.py` (Java source-file launcher required). These check staged release versions, SHA-256 integrity, exclusion of platform libraries, Linux launcher path/argument handling and a mocked AppImage workflow. For real native package validation follow [the release workflow](../src/native/new-build-process.md).
+
+## Static analysis and report verification
+
+Run `./gradlew clean build jacocoTestReport spotbugsMain pmdMain --no-daemon` and `python3 scripts/verify-quality-reports.py`. Review advisory findings using the same focused rules as Picondo. Do not treat a warning as a functional defect without investigation. The verifier fails on missing, malformed or incomplete reports, analyzer failures or missing classes, and failed/skipped required test suites, not on warning counts or a coverage percentage threshold. Its synthetic regression fixtures are run with `python3 scripts/test_verify_quality_reports.py`. See [development and release](development-guide.md) for the CI paths and analyzer versions.

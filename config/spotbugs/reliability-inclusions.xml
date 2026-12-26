@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Retain all correctness, concurrency, security and internationalisation findings. -->
+    <Match><Bug category="CORRECTNESS,MT_CORRECTNESS,SECURITY,I18N"/></Match>
+    <!-- Retain additional null, resource, return-value and exception checks. -->
+    <Match><Bug code="NP,OS,OBL,ODR,RV,DE,SR,NCR"/></Match>
+    <!-- Selected cross-category reliability concerns. -->
+    <Match><Bug pattern="DM_GC,MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR,ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD,UC_USELESS_CONDITION"/></Match>
+</FindBugsFilter>
