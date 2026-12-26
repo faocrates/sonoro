@@ -7,7 +7,7 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '10'))
     }
     parameters {
-        string(name: 'BRANCH_NAME', defaultValue: 'main', description: 'Git branch to build')
+        string(name: 'BRANCH_NAME', defaultValue: 'develop', description: 'Git branch to build')
         choice(name: 'BUILD_TYPE', choices: ['SNAPSHOT', 'RELEASE'], description: 'Build type')
         string(name: 'RELEASE_VERSION', defaultValue: '', description: 'Release version, e.g. 1.0.0')
     }
