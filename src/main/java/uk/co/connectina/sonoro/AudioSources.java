@@ -30,7 +30,7 @@ final class AudioSources {
         List<String> sources = new ArrayList<>();
         for (Mixer.Info info : AudioSystem.getMixerInfo()) {
             try {
-                Mixer mixer = AudioSystem.getMixer(info);
+                Mixer mixer = AudioSystem.getMixer(info); // NOPMD - provider-owned mixer; enumeration does not open it.
                 for (var line : mixer.getTargetLineInfo()) {
                     if (line instanceof DataLine.Info) {
                         if (!sources.contains(info.getName())) sources.add(info.getName());

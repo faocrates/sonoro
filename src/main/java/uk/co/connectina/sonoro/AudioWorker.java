@@ -35,7 +35,7 @@ final class AudioWorker extends Thread {
         String error = null;
         try {
             if (!run) return;
-            Mixer m = null;
+            Mixer m = null; // NOPMD - borrowed mixer; the worker owns and closes only its capture line.
             for (Mixer.Info i : AudioSystem.getMixerInfo()) if (i.getName().equals(name)) m = AudioSystem.getMixer(i);
             if (m == null) throw new LineUnavailableException(name);
             AudioFormat f = new AudioFormat(16000, 16, 1, true, false);
@@ -77,7 +77,7 @@ final class AudioWorker extends Thread {
 
     void shutdown() {
         run = false;
-        TargetDataLine current = line;
+        TargetDataLine current = line; // NOPMD - borrowed snapshot; closed below and in run() cleanup.
         if (current != null) current.close();
     }
 }

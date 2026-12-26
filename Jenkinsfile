@@ -51,7 +51,7 @@ pipeline {
             post {
                 always {
                     junit testResults: 'build/test-results/test/*.xml', allowEmptyResults: true
-                    archiveArtifacts artifacts: 'build/test-results/test/*.xml,build/reports/jacoco/test/jacocoTestReport.xml,build/reports/jacoco/test/html/**/*,build/reports/spotbugs/main.xml,build/reports/spotbugs/main.html,build/reports/pmd/main.xml,build/reports/pmd/main.html',
+                    archiveArtifacts artifacts: 'build/test-results/test/*.xml,build/reports/jacoco/test/jacocoTestReport.xml,build/reports/jacoco/test/html/**/*,build/reports/spotbugs/main.xml,build/reports/spotbugs/main.html,build/reports/spotbugs/test.xml,build/reports/spotbugs/test.html,build/reports/pmd/main.xml,build/reports/pmd/main.html,build/reports/pmd/test.xml,build/reports/pmd/test.html',
                                      allowEmptyArchive: true
                 }
             }

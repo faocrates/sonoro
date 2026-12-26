@@ -183,15 +183,16 @@ spotbugs {
     includeFilter.set(file("config/spotbugs/reliability-inclusions.xml"))
 }
 
-tasks.named<com.github.spotbugs.snom.SpotBugsTask>("spotbugsMain") {
-    reports.create("html") {
+tasks.withType<com.github.spotbugs.snom.SpotBugsTask>().configureEach {
+    val reportName = name.removePrefix("spotbugs").replaceFirstChar { it.lowercaseChar() }
+    reports.maybeCreate("html").apply {
         required.set(true)
-        outputLocation.set(layout.buildDirectory.file("reports/spotbugs/main.html"))
+        outputLocation.set(layout.buildDirectory.file("reports/spotbugs/$reportName.html"))
         setStylesheet("fancy-hist.xsl")
     }
     reports.maybeCreate("xml").apply {
         required.set(true)
-        outputLocation.set(layout.buildDirectory.file("reports/spotbugs/main.xml"))
+        outputLocation.set(layout.buildDirectory.file("reports/spotbugs/$reportName.xml"))
     }
 }
 
@@ -202,7 +203,7 @@ pmd {
     ruleSetFiles = files("config/pmd/reliability.xml")
 }
 
-tasks.named<Pmd>("pmdMain") {
+tasks.withType<Pmd>().configureEach {
     val jdk = javaToolchains.launcherFor(java.toolchain)
     classpath = files(classpath, jdk.map {
         it.metadata.installationPath.file("lib/jrt-fs.jar")

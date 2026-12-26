@@ -86,7 +86,7 @@ public class MainController {
     private void onSettingsAction() {
         try {
             FXMLLoader loader = FXUtils.loadFXML("settings");
-            Stage stage = FXUtils.createDialog(loader.getRoot(), I18NUtils.get("settings.title"));
+            Stage stage = FXUtils.createDialog(main.getStage(), loader.getRoot(), I18NUtils.get("settings.title"));
             SettingsController controller = loader.getController();
             controller.setStage(stage, inputSource, running);
             stage.setMinWidth(540);
@@ -98,7 +98,7 @@ public class MainController {
             }
         } catch (IOException e) {
             LOGGER.error("FXML loading failed.", e);
-            Main.showErrorDialog(I18NUtils.get("app.fxml_load_error"), e.getMessage());
+            Main.showErrorDialog(main.getStage(), I18NUtils.get("app.fxml_load_error"), e.getMessage());
         }
     }
 
@@ -106,12 +106,12 @@ public class MainController {
     private void onAboutAction() {
         try {
             FXMLLoader loader = FXUtils.loadFXML("about");
-            Stage stage = FXUtils.createDialog(loader.getRoot(), I18NUtils.get("about.about"));
+            Stage stage = FXUtils.createDialog(main.getStage(), loader.getRoot(), I18NUtils.get("about.about"));
             ((AboutController) loader.getController()).setStage(stage);
             stage.showAndWait();
         } catch (IOException e) {
             LOGGER.error("FXML loading failed.", e);
-            Main.showErrorDialog(I18NUtils.get("app.fxml_load_error"), e.getMessage());
+            Main.showErrorDialog(main.getStage(), I18NUtils.get("app.fxml_load_error"), e.getMessage());
         }
     }
 

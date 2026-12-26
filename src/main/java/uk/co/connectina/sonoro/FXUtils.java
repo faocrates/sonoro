@@ -83,11 +83,11 @@ public final class FXUtils {
     public static Image getMediumImage(String image) { return getImage("medium", image); }
     public static Image getSmallImage(String image) { return getImage("small", image); }
 
-    public static Stage createDialog(Pane pane, String title) {
+    public static Stage createDialog(Stage owner, Pane pane, String title) {
         Stage stage = new Stage();
         stage.getIcons().addAll(Main.ICONS);
         stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(Main.getStage());
+        stage.initOwner(owner);
         stage.setTitle(title);
         stage.setScene(new Scene(pane));
         applyTheme(stage.getScene());

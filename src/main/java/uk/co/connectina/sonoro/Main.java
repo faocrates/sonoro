@@ -75,7 +75,7 @@ public class Main extends Application {
     private double snrSum;
     private double minimumSnr = Double.POSITIVE_INFINITY;
     private double maximumSnr = Double.NEGATIVE_INFINITY;
-    private static Stage mainStage;
+    private Stage mainStage;
     private boolean closing;
     private boolean stopping;
     private static final Logger LOGGER = LogManager.getLogger();
@@ -99,7 +99,7 @@ public class Main extends Application {
     }
     public final static String JAVAFX_VERSION = "25.3";
 
-    public static Stage getStage() {
+    public Stage getStage() {
         return mainStage;
     }
 
@@ -248,9 +248,13 @@ public class Main extends Application {
         signal.setText(I18NUtils.format("meter.signal", "-- dBFS"));
     }
 
+    private boolean isCurrentWorker(AudioWorker source) {
+        return worker == source; // NOPMD - capture sessions must match by identity, not value.
+    }
+
     void update(AudioWorker source, SnrEngine.Result result) {
         Platform.runLater(() -> {
-            if (closing || stopping || worker != source) return;
+            if (closing || stopping || !isCurrentWorker(source)) return;
             long frame = result.frameNumber();
             boolean detected = result.signalDetected();
 
@@ -326,17 +330,13 @@ public class Main extends Application {
 
     void captureFinished(AudioWorker source, String error) {
         Platform.runLater(() -> {
-            if (closing || worker != source) return;
+            if (closing || !isCurrentWorker(source)) return;
             worker = null;
             stopping = false;
             mainController.onCaptureStopped();
             status.setText(error == null ? I18NUtils.get("main.stopped")
                     : I18NUtils.format("main.error", error));
         });
-    }
-
-    public static void showErrorDialog(String header, String message) {
-        showErrorDialog(mainStage, header, message);
     }
 
     public static void showErrorDialog(Stage owner, String header, String message) {

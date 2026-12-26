@@ -32,7 +32,9 @@ class I18NUtilsTest {
         Properties props = new Properties();
         try (InputStream stream = I18NUtilsTest.class.getResourceAsStream("/i18n/messages" + suffix + ".properties")) {
             assertNotNull(stream);
-            props.load(new InputStreamReader(stream, StandardCharsets.UTF_8));
+            try (InputStreamReader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+                props.load(reader);
+            }
         }
         return props;
     }

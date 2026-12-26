@@ -30,9 +30,13 @@ Local equivalent of the CI checks (JDK 25, platform JavaFX SDK and Python 3):
 python3 scripts/verify-quality-reports.py
 ```
 
-The named `staticAnalysis` task generates the production-code reports alone. The HTML and XML output for the main sources is under `build/reports/spotbugs/main.{html,xml}` and `build/reports/pmd/main.{html,xml}`. The full Gradle build also runs the standard analysis tasks wired into its check lifecycle. Jenkins publishes JUnit, JaCoCo, SpotBugs and PMD; the latter two use Warnings Next Generation. The agent must have Python 3, already used by Picondo CI. Sonoro's current unit tests are headless; no virtual display is added.
+The named `staticAnalysis` task generates the production-code reports alone. The HTML and XML output for the main sources is under `build/reports/spotbugs/main.{html,xml}` and `build/reports/pmd/main.{html,xml}`. The full build also generates and archives equivalent `test.{html,xml}` reports; the Jenkins dashboards and quality gate still focus on production-code findings. The full Gradle build also runs the standard analysis tasks wired into its check lifecycle. Jenkins publishes JUnit, JaCoCo, SpotBugs and PMD; the latter two use Warnings Next Generation. The agent must have Python 3, already used by Picondo CI. Sonoro's current unit tests are headless; no virtual display is added.
 
 Jenkins cleans prior reports before preflight and preserves raw reports in the build-stage post action. The report verifier requires all four existing unit-test suites to run without skips or failures, valid nonempty JaCoCo counters, valid XML and HTML analysis reports and no analyzer/configuration errors or unresolved SpotBugs classes. It permits low coverage and any number of advisory findings. It checks the reports before dashboard publication and artifact archiving; failed/unstable builds do not progress to release artifact archiving. Run its isolated fixture tests with `python3 scripts/test_verify_quality_reports.py`.
+
+### Reliability baseline review
+
+The first real Sonoro analysis on apollo found one production SpotBugs finding (static main window) and five PMD findings, plus a test-side SpotBugs reader warning. The main stage is now owned by its application instance; callers pass the owner explicitly to Settings/About/error dialogs. The I18N test reader is explicitly closed. The PMD rules are retained with narrow, documented `NOPMD` markers: Java Sound mixers are borrowed from the provider and are not opened by Sonoro; only the capture line is owned and closed. The shutdown line snapshot is already explicitly closed. The capture worker comparison must use identity, so both callbacks use a shared identity predicate. Do not replace identity with value equality or close an unowned mixer merely to silence an analyzer. The PMD toolchain auxiliary classpath is configured for all PMD tasks (including tests).
 
 ## Native release (Linux + Windows)
 
