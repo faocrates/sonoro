@@ -1,0 +1,44 @@
+.root {
+    -fx-font-family: "Ubuntu";
+    -fx-font-size: 13;
+}
+
+.regular-large {
+    -fx-font-family: "Ubuntu";
+    -fx-font-size: 18;
+}
+
+.regular-bold-large {
+    -fx-font-family: "Ubuntu";
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+}
+
+.regular-bold {
+    -fx-font-family: "Ubuntu";
+    -fx-font-weight: bold;
+}
+
+.mono-large {
+    -fx-font-family: "Ubuntu Mono";
+    -fx-font-size: 22;
+}
+
+.mono-bold-large {
+    -fx-font-family: "Ubuntu Mono";
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+}
+
+.mono {
+    -fx-font-family: "Ubuntu Mono";
+}
+
+.mono-bold {
+    -fx-font-family: "Ubuntu Mono";
+    -fx-font-weight: bold;
+}
+
+.table-view .table-cell {
+    -fx-alignment: CENTER_LEFT;
+}

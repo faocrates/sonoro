@@ -8,3 +8,13 @@
 **/*.AppImage.zsync
 **/*.xcf
 src/native/release-output
+
+# Generated native package artifacts (source and build scripts remain tracked).
+/src/native/release-libs/SHA256SUMS
+/src/native/sonoro.exe
+/src/native/sonoro.res
+/src/native/appimage/release-output/
+/src/native/appimage/Sonoro.AppDir/
+/src/native/appimage/.sonoro-package.*/
+/src/native/windows-installer/out/
+/src/native/output-windows/

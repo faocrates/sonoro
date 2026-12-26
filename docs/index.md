@@ -6,8 +6,8 @@ Brownfield baseline, 1.0.0, 26 November 2026. Audience-specific routes:
 |---|---|
 | AI coding agent | [AGENTS](../AGENTS.md), [critical context](../_bmad-output/project-context.md) |
 | Product owner / radio operator | [Product brief](../_bmad-output/planning-artifacts/product-brief.md), [requirements](../_bmad-output/planning-artifacts/prd.md), [UX](../_bmad-output/planning-artifacts/ux-design-specification.md) |
-| Architect / developer | [Architecture](../_bmad-output/planning-artifacts/architecture.md), [source tree](source-tree-analysis.md), [measurement](measurement.md) |
-| QA / release engineer | [Testing](testing.md), [development and release](development-guide.md), [verification](../_bmad-output/implementation-artifacts/verification.md) |
+| Architect / developer | [Architecture](../_bmad-output/planning-artifacts/architecture.md), [source tree](source-tree-analysis.md), [UI assets](ui-assets.md), [measurement](measurement.md) |
+| QA / release engineer | [Testing](testing.md), [Picondo UI consistency UAT](ui-consistency-uat.md), [development and release](development-guide.md), [verification](../_bmad-output/implementation-artifacts/verification.md) |
 | Maintainer | [Decisions](decisions.md), [open issues](../_bmad-output/implementation-artifacts/known-issues.md) |
 
 ## Provenance and method

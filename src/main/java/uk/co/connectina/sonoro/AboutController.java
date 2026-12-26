@@ -30,7 +30,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.web.WebView;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -47,7 +46,6 @@ import java.util.*;
 public class AboutController implements Initializable {
 
     private static final Logger LOGGER = LogManager.getLogger();
-    private Stage stage;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -55,13 +53,10 @@ public class AboutController implements Initializable {
         showLicence();
 
         int year = java.time.Year.now().getValue();
-        String yearText = "2025";
-        if (year > 2025) {
-            yearText = String.format("2025-%d", year);
-        }
-        copyLabel.setText(String.format("Copyright © %s Dr Christos Bohoris (M0YHR)", yearText));
+        String yearText = year > 2026 ? "2026-" + year : "2026";
+        copyLabel.setText(I18NUtils.format("about.copyright", yearText));
 
-        releaseDateLabel.setText(String.format("%s-%s", Main.APP_DATE, Main.APP_BUILD));
+        releaseDateLabel.setText(I18NUtils.format("about.build", Main.APP_DATE, Main.APP_BUILD));
 
         attriTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -79,7 +74,7 @@ public class AboutController implements Initializable {
             {
                 link.setOnAction(e -> {
                     Attribution attri = getTableRow().getItem();
-                    goToBrowserLink(attri.getLink());
+                    if (attri != null) goToBrowserLink(attri.getLink());
                 });
             }
 
@@ -100,14 +95,15 @@ public class AboutController implements Initializable {
     }
 
     private void showLicence() {
-        try {
-            // Read EULA from JAR resources
-            InputStream eulaStream = getClass().getResourceAsStream("/LICENSE.html");
+        try (InputStream eulaStream = getClass().getResourceAsStream("/LICENSE.html")) {
 
             if (eulaStream != null) {
                 String eula = new String(eulaStream.readAllBytes(), StandardCharsets.UTF_8);
+                if (PreferUtils.getBool(PreferUtils.DARK_THEME)) {
+                    eula = eula.replace("</head>", "<style>body{background:#1e1e2e;color:#cdd6f4;}"
+                            + "a{color:#89b4fa;}</style></head>");
+                }
                 licView.getEngine().loadContent(eula);
-                eulaStream.close();
             }
         } catch (IOException e) {
             LOGGER.error(e.getMessage(), e);
@@ -116,13 +112,14 @@ public class AboutController implements Initializable {
     public ObservableList<Attribution> prepareAttributions() {
         ObservableList<Attribution> attris = FXCollections.observableArrayList();
 
-        attris.addAll(new Attribution("Catppuccin", "Dark theme inspired by Mocha", "https://catppuccin.com/"),
-                new Attribution("Flaticon", "Owl graphic", "https://www.flaticon.com/free-icon/owl_616617"),
-                new Attribution("Flaticon", "Vibration graphic", "https://www.flaticon.com/free-icon/music_13943483"),
-                new Attribution("Lucide", "Icon theme", "https://lucide.dev"),
-                new Attribution("Java", "Java based on GraalVM", "https://www.graalvm.org/"),
-                new Attribution("JavaFX", "Client application platform", "https://openjfx.io/"),
-                new Attribution("Log4J2", "Application logging", "https://github.com/apache/logging-log4j2")
+        attris.addAll(new Attribution("Catppuccin", I18NUtils.get("about.credit.theme"), "https://catppuccin.com/"),
+                new Attribution("Flaticon", I18NUtils.get("about.credit.owl"), "https://www.flaticon.com/free-icon/owl_616617"),
+                new Attribution("Flaticon", I18NUtils.get("about.credit.vibration"), "https://www.flaticon.com/free-icon/music_13943483"),
+                new Attribution("Lucide", I18NUtils.get("about.credit.icons"), "https://lucide.dev"),
+                new Attribution("Ubuntu", I18NUtils.get("about.credit.font"), "https://ubuntu.com/legal/font-licence"),
+                new Attribution("Java", I18NUtils.get("about.credit.java"), "https://www.graalvm.org/"),
+                new Attribution("JavaFX", I18NUtils.get("about.credit.javafx"), "https://openjfx.io/"),
+                new Attribution("Log4J2", I18NUtils.get("about.credit.log"), "https://github.com/apache/logging-log4j2")
                 );
 
         return attris;
@@ -131,7 +128,6 @@ public class AboutController implements Initializable {
     public ObservableList<System> prepareSystems() {
         java.util.List<String> keys = new ArrayList<>();
         Collections.addAll(keys,
-                "hamlib.version",
                 "java.home",
                 "java.vendor",
                 "java.vendor.version",
@@ -157,7 +153,7 @@ public class AboutController implements Initializable {
         for (String key : keys) {
             String value = null;
             if (key.equals("javafx.version")) {
-                value = Main.JAVAFX_VERSION;
+                value = java.lang.System.getProperty("javafx.version", Main.JAVAFX_VERSION);
             } else if (key.equals("sonoro.memory.heap.used")) {
                 value = getUsedMemory();
             } else if (key.equals("sonoro.memory.heap.total")) {
@@ -215,12 +211,8 @@ public class AboutController implements Initializable {
     }
 
     public void setStage(Stage stage) {
-        this.stage = stage;
-        this.stage.initModality(Modality.WINDOW_MODAL);
-        this.stage.initOwner(Main.getStage());
-        this.stage.setTitle("sonoro");
-        this.stage.setMinWidth(500);
-        this.stage.setMinHeight(460);
+        stage.setMinWidth(520);
+        stage.setMinHeight(550);
     }
 
     public static class System {

@@ -1,12 +1,30 @@
 #!/bin/sh
+# Sonoro GNU/Linux launcher. Run from any working directory using the bundled Java runtime.
+# Copyright (C) 2026 Dr Christos Bohoris; GPL-3.0-or-later (as in the Java sources).
+set -eu
 
-APP_HOME="$(cd "$(dirname "$0")/.." && pwd)" || exit 1
+SELF=$(readlink -f -- "$0") || exit 1
+BIN_DIR=$(dirname -- "$SELF")
+APP_HOME=$(CDPATH= cd -P -- "$BIN_DIR/.." && pwd)
 LIB_DIR="$APP_HOME/lib"
 
-exec "$APP_HOME/bin/java" \
+if [ ! -x "$BIN_DIR/java" ] || [ ! -r "$LIB_DIR/sonoro.jar" ]; then
+    printf '%s\n' "Sonoro: bundled Java runtime or sonoro.jar is missing in $APP_HOME." >&2
+    exit 1
+fi
+
+export JAVA_HOME="$APP_HOME"
+export LD_LIBRARY_PATH="$LIB_DIR:$BIN_DIR:$LIB_DIR/server${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+# JavaFX is already linked into the runtime; no external SDK or module path is needed.
+# Use JDK_JAVA_OPTIONS for optional JVM diagnostics.
+exec "$BIN_DIR/java" \
     -Dfile.encoding=UTF-8 \
-    -Djava.library.path="$LIB_DIR" \
-    --enable-native-access=ALL-UNNAMED,javafx.graphics,javafx.web \
-    --add-modules javafx.controls,javafx.fxml,javafx.web,javafx.media \
+    -XX:+UseCompactObjectHeaders \
+    "-Djava.library.path=$LIB_DIR" \
+    --enable-native-access=ALL-UNNAMED \
+    --enable-native-access=javafx.graphics \
+    --enable-native-access=javafx.web \
+    --add-modules=javafx.controls,javafx.fxml,javafx.web,javafx.media \
     -classpath "$LIB_DIR/*" \
     uk.co.connectina.sonoro.Main "$@"

@@ -1,7 +1,7 @@
 pipeline {
     agent any
     options {
-        skipDefaultCheckout(true)
+        skipDefaultCheckout()
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '10'))
     }
@@ -18,7 +18,10 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: params.BRANCH_NAME, url: 'https://github.com/faocrates/sonoro', credentialsId: 'github-credentials'
+                // Use the same SSH URL and credential in the job's Pipeline SCM.
+                git branch: params.BRANCH_NAME,
+                    url: 'git@github.com:faocrates/sonoro.git',
+                    credentialsId: 'sonoro-github-ssh'
             }
         }
         stage('Build & Test') {
@@ -40,7 +43,7 @@ pipeline {
         }
         stage('Archive Artifacts') {
             steps {
-                archiveArtifacts artifacts: 'src/native/release-libs/*.jar', fingerprint: true
+                archiveArtifacts artifacts: 'src/native/release-libs/*.jar,src/native/release-libs/SHA256SUMS', fingerprint: true
             }
         }
     }

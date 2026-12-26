@@ -1,3 +1,7 @@
+import java.security.DigestInputStream
+import java.security.MessageDigest
+import java.io.OutputStream
+import java.util.HexFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -24,7 +28,7 @@ plugins {
 }
 
 group = "uk.co.connectina"
-val versionPart = "1.0.0"
+val versionPart = "1.0.2"
 val buildDate = LocalDate.now()
 val buildNumber = providers.environmentVariable("BUILD_NUMBER").orElse("0").get()
 val releaseVersion = providers.gradleProperty("version").orNull
@@ -71,6 +75,7 @@ application {
 
     applicationDefaultJvmArgs = listOf(
         "-Dfile.encoding=UTF-8",
+        "-XX:+UseCompactObjectHeaders",
         "--enable-native-access=ALL-UNNAMED",
         "--enable-native-access=javafx.graphics",
         "--enable-native-access=javafx.web",
@@ -93,8 +98,8 @@ dependencies {
     compileOnly(javafxJars)
     testImplementation(javafxJars)
     // Apache Log4j
-    implementation("org.apache.logging.log4j:log4j-core:2.25.5")
-    implementation("org.apache.logging.log4j:log4j-api:2.25.5")
+    implementation("org.apache.logging.log4j:log4j-core:2.25.6")
+    implementation("org.apache.logging.log4j:log4j-api:2.25.6")
 
     testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
@@ -122,7 +127,7 @@ tasks.named<Jar>("jar") {
     }
 }
 
-jacoco { toolVersion = "0.8.15" }
+jacoco { toolVersion = "0.8.16" }
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
     reports { xml.required.set(true); html.required.set(true) }
@@ -154,7 +159,16 @@ tasks.register("prepareReleaseLibs") {
         destination.listFiles()?.filter { it.isFile && it.extension.equals("jar", true) && it.name !in names }?.forEach {
             check(it.delete()) { "Cannot remove obsolete JAR: $it" }
         }
-        logger.lifecycle("Prepared ${names.size} JARs in $destination")
+        // Both packaging hosts verify this exact JAR set; do not silently relabel or mix releases.
+        val checksums = names.sorted().joinToString(separator = "\n", postfix = "\n") { name ->
+            val digest = MessageDigest.getInstance("SHA-256")
+            DigestInputStream(destination.resolve(name).inputStream(), digest).use {
+                it.transferTo(OutputStream.nullOutputStream())
+            }
+            "${HexFormat.of().formatHex(digest.digest())}  $name"
+        }
+        destination.resolve("SHA256SUMS").writeText(checksums, Charsets.UTF_8)
+        logger.lifecycle("Prepared ${names.size} JARs and SHA256SUMS in $destination")
     }
 }
 

@@ -7,9 +7,12 @@ An open source software tool for estimating the audio-band signal-to-noise ratio
 
 ## Usage
 
-- On Windows run `sonoro\bin\sonoro.bat`. On Linux run `sonoro/bin/sonoro.sh`.
+- On Windows use the installed Sonoro shortcut (or `runtime\bin\sonoro.exe`; `runtime\bin\sonoro.bat` is the console diagnostic launcher). On Linux run the Sonoro AppImage, or `bin/sonoro` inside the extracted runtime.
 - Ensure that your transceiver and PC are connected (e.g. through a suitable USB cable) so that the audio from the transceiver is available as an audio input to the PC. 
-- Select the relevant audio input source and press start. 
+- Open the **Settings** toolbar button (sliders icon), choose **Audio**, select the relevant audio input, and press **OK**. Use **Refresh** there if a device has been connected or disconnected. If no input has been configured, the first available input is the initial default. Sonoro remembers the saved source; if that source is unavailable, it does not automatically switch to another device.
+- Press **Start** while the receiver is quiet. Stop the measurement before changing the selected audio input.
+- In **Settings → Customisation**, select or clear **Dark theme** to switch appearance immediately on OK, or choose English, Ελληνικά, Italiano, Deutsch, Español or Français. The language changes after restarting Sonoro. Cancel discards changes.
+- Use **File → Exit** or the window close button to exit. **Help → About** contains version/build details, the licence, credits and system information. 
 
 ## Copyright and Licence
 
@@ -88,3 +91,7 @@ Sonoro expresses its SNR estimates using a 2,500 Hz reference noise bandwidth, f
 
 Sonoro operates as a passive audio-monitoring application. It captures audio from the selected computer audio input and does not control the transceiver, initiate transmission, or generate audio output to the radio. Ensure that your transceiver and audio interface are connected and configured appropriately for your equipment.
 
+
+## Native packages
+
+See [the release workflow](src/native/new-build-process.md) for building the shared application JARs once and using them in the Linux AppImage and Windows installer.
