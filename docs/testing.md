@@ -1,6 +1,6 @@
 # Test strategy
 
-Run `./gradlew test jacocoTestReport` with JDK25/JavaFX SDK. Current suite: SnrEngineTest (14), PreferUtilsTest (3), I18NUtilsTest (3), UiResourcesTest (3). The latter tests validate preference round-trip, safe input fallback, language tags and complete bundles, dynamic formatting, FXML translation references, themed icon dimensions/contrast, stylesheet presence, the localised Settings label and About image edge colour without launching JavaFX.
+Run `./gradlew test jacocoTestReport` with JDK25/JavaFX SDK. Current suite: SnrEngineTest (14), PreferUtilsTest (3), I18NUtilsTest (3), UiResourcesTest (4). The latter tests validate preference round-trip, safe input fallback, language tags and complete bundles, dynamic formatting, FXML translation references, themed icon dimensions/contrast, stylesheet presence, the localised Settings label About image edge colour and preferred artwork dimensions/scaling without launching JavaFX.
 
 | Coverage | Existing test intent |
 |---|---|

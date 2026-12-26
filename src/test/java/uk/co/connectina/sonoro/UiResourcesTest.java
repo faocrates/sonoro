@@ -97,6 +97,35 @@ class UiResourcesTest {
         }
     }
 
+    @Test
+    void aboutUsesPicondoArtworkDimensionsAndProportionalScaling() throws Exception {
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        try (InputStream stream = getClass().getResourceAsStream("/fxml/about.fxml")) {
+            assertNotNull(stream);
+            var document = factory.newDocumentBuilder().parse(stream);
+            assertFalse(document.getDocumentElement().hasAttribute("prefHeight"));
+            var panes = document.getElementsByTagName("StackPane");
+            Element artwork = null;
+            for (int i = 0; i < panes.getLength(); i++) {
+                Element pane = (Element) panes.item(i);
+                if ("about-artwork".equals(pane.getAttribute("styleClass"))) {
+                    artwork = pane;
+                    break;
+                }
+            }
+            assertNotNull(artwork);
+            assertEquals("500.0", artwork.getAttribute("prefWidth"));
+            assertEquals("400.0", artwork.getAttribute("prefHeight"));
+        }
+        try (InputStream stream = getClass().getResourceAsStream("/theme/about.css")) {
+            assertNotNull(stream);
+            String css = new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            assertTrue(css.contains("-fx-background-size: contain;"));
+            assertTrue(css.contains("-fx-background-position: center top;"));
+        }
+    }
+
     private void verifyIcon(String theme, String size, String name, int expectedSize) throws Exception {
         String path = "/image/" + theme + "/" + size + "/" + name + ".png";
         try (InputStream stream = getClass().getResourceAsStream(path)) {

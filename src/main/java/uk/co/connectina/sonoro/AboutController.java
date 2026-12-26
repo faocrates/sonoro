@@ -211,8 +211,8 @@ public class AboutController implements Initializable {
     }
 
     public void setStage(Stage stage) {
-        stage.setMinWidth(520);
-        stage.setMinHeight(550);
+        stage.setMinWidth(500);
+        stage.setMinHeight(460);
     }
 
     public static class System {

@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.web.WebView?>
 
-<BorderPane prefWidth="562.0" prefHeight="592.0" stylesheets="@../theme/about.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.co.connectina.sonoro.AboutController">
+<BorderPane stylesheets="@../theme/about.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.co.connectina.sonoro.AboutController">
    <center>
       <BorderPane BorderPane.alignment="CENTER">
          <center>
@@ -19,7 +19,7 @@
                <tabs>
                   <Tab closable="false" text="%about.about">
                      <content>
-                        <StackPane styleClass="about-artwork" style="-fx-background-color: #e5c059;">
+                        <StackPane prefWidth="500.0" prefHeight="400.0" styleClass="about-artwork" style="-fx-background-color: #e5c059;">
                            <children>
                               <VBox style="-fx-background-color: transparent;" alignment="CENTER" spacing="4.0" maxHeight="-Infinity" StackPane.alignment="BOTTOM_CENTER">
                                  <StackPane.margin>

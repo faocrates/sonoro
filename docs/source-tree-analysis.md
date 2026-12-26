@@ -17,7 +17,7 @@
 | Calibration.java | Preferences offset helper, currently unused |
 | src/main/resources/fxml | Main, Settings and About views |
 | src/main/resources/image, theme, font, i18n, LICENSE.html | Branding (image/icon), theme-specific icons (image/light and image/dark), Picondo styles, chart extension, bundled fonts/licence, six language bundles and GPL licence |
-| src/test/java/.../SnrEngineTest.java | 14 DSP regression tests; PreferUtilsTest, I18NUtilsTest and UiResourcesTest add nine UI-independent tests |
+| src/test/java/.../SnrEngineTest.java | 14 DSP regression tests; PreferUtilsTest, I18NUtilsTest and UiResourcesTest add ten UI-independent tests |
 | src/test/resources/audio/speech-like-10db-10sec.wav | Speech-like regression fixture |
 | src/native | Linux/Windows launchers, native launcher C/resources and compiler script; shared release-libs JARs and SHA256SUMS; appimage/ and windows-installer/ platform builders; shared release verifier and native headless regression tests |
 | build.gradle.kts / settings.gradle.kts / gradle/wrapper | Build and version configuration |
