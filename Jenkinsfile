@@ -7,7 +7,6 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '10'))
     }
     parameters {
-        string(name: 'BRANCH_NAME', defaultValue: 'develop', description: 'Git branch to build')
         choice(name: 'BUILD_TYPE', choices: ['SNAPSHOT', 'RELEASE'], description: 'Build type')
         string(name: 'RELEASE_VERSION', defaultValue: '', description: 'Release version, e.g. 1.0.0')
     }
@@ -19,8 +18,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                // Use the same SSH URL and credential in the job's Pipeline SCM.
-                git branch: params.BRANCH_NAME,
+                // Both the job's Pipeline SCM and this explicit checkout target develop.
+                git branch: 'develop',
                     url: 'git@github.com:faocrates/sonoro.git',
                     credentialsId: 'sonoro-github-ssh'
             }
