@@ -1,0 +1,17 @@
+/* The artwork must be flush with the About tab in both themes.
+   Its original golden edge colour also fills any extra space when the
+   window uses Picondo’s 500 × 400 artwork area or is resized, without
+   stretching or cropping the original square artwork. */
+.about-artwork {
+    -fx-background-color: #e5c059;
+    -fx-background-image: url("../image/sonoro-about.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center top;
+    -fx-background-size: contain;
+    -fx-background-insets: 0;
+}
+
+.about-tabs > .tab-content-area {
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}

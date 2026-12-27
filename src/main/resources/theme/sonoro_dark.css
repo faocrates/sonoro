@@ -1,0 +1,26 @@
+/* Sonoro charts: extensions to the unmodified Picondo dark_modena.css. */
+.chart-title, .axis-label {
+    -fx-text-fill: #cdd6f4;
+}
+.axis {
+    -fx-tick-label-fill: #cdd6f4;
+}
+.axis-tick-mark, .axis-minor-tick-mark {
+    -fx-stroke: #585b70;
+}
+.chart-plot-background {
+    -fx-background-color: #181825;
+}
+.chart-horizontal-grid-lines, .chart-vertical-grid-lines {
+    -fx-stroke: #45475a;
+}
+.chart-horizontal-zero-line, .chart-vertical-zero-line {
+    -fx-stroke: #6c7086;
+}
+.chart-alternative-row-fill, .chart-alternative-column-fill {
+    -fx-fill: #1e1e2e;
+    -fx-stroke: transparent;
+}
+.default-color0.chart-series-line {
+    -fx-stroke: #89b4fa;
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="640.0" prefHeight="330.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.co.connectina.sonoro.SettingsController">
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <Tab text="%settings.tab.audio">
+               <VBox spacing="10.0">
+                  <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                  <Label fx:id="sourceTitle" text="%settings.audio.source" />
+                  <HBox spacing="10.0" alignment="CENTER_LEFT">
+                     <ComboBox fx:id="sourceCombo" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                     <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#onRefreshAction" text="%settings.audio.refresh">
+                        <graphic><ImageView fx:id="refreshImage" preserveRatio="true"/></graphic>
+                     </Button>
+                  </HBox>
+                  <Label fx:id="sourceMessage" wrapText="true"/>
+               </VBox>
+            </Tab>
+            <Tab text="%settings.tab.custom">
+               <VBox spacing="16.0">
+                  <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                  <CheckBox fx:id="darkCheck" mnemonicParsing="false" text="%settings.dark" />
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <Label fx:id="languageTitle" text="%custom.lang" />
+                     <ComboBox fx:id="langCombo" minWidth="150.0" />
+                  </HBox>
+               </VBox>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
+         <padding><Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/></padding>
+         <Button defaultButton="true" mnemonicParsing="false" onAction="#onOKAction" text="%window.ok">
+            <graphic><ImageView fx:id="okImage" preserveRatio="true"/></graphic>
+         </Button>
+         <Button cancelButton="true" mnemonicParsing="false" onAction="#onCancelAction" text="%window.cancel">
+            <graphic><ImageView fx:id="cancelImage" preserveRatio="true"/></graphic>
+         </Button>
+      </HBox>
+   </bottom>
+</BorderPane>

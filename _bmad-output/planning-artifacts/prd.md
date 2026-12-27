@@ -4,7 +4,7 @@ IDs are assigned for future traceability, not historical tickets. Implemented un
 
 | ID | Requirement | Acceptance / evidence |
 |---|---|---|
-| FR01 | Enumerate and refresh capture inputs | Available target-line mixers listed; first selected; start requires selection |
+| FR01 | Enumerate and refresh capture inputs | Settings Audio tab lists available target-line mixers; first selected only when no saved choice; preserve missing saved choice and disable Start until available |
 | FR02 | Start/stop passive capture | AudioWorker uses TargetDataLine; no transmit/output path; buttons change state |
 | FR03 | Establish noise reference | Approximately 8 seconds; ready flag false during bootstrap |
 | FR04 | Estimate audio SNR | Subtract estimated band noise from measured power; use 2500 Hz reference; finite/clamped estimate |
@@ -16,6 +16,9 @@ IDs are assigned for future traceability, not historical tickets. Implemented un
 | FR10 | Reset display | Clears charts and statistics; engine reset is not wired (see known issues) |
 | FR11 | About and licensing | Version/date/build, system and attribution information, license WebView |
 | FR12 | Distribute standalone desktop packages | Linux x86_64 AppImage with zsync; Windows x86_64 installer |
+| FR13 | Picondo-consistent application shell | File → Exit, Help → About, Settings toolbar icon, Picondo light/dark theme and contrasting icons |
+| FR14 | Persist audio and customisation settings | Settings OK writes Java Preferences; Cancel/window close discard; dark theme changes immediately after OK, language changes after restart |
+| FR15 | Six UI languages | English, Greek, Italian, German, Spanish and French; localised FXML and live measurement/status strings. Licence and JVM property names remain original technical text. |
 
 ## Non-functional requirements
 - NFR01: measurement works locally without network or radio control.

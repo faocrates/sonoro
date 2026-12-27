@@ -23,7 +23,7 @@ final class AudioWorker extends Thread {
     private final String name;
     private final Main ui;
     private volatile boolean run = true;
-    private TargetDataLine line;
+    private volatile TargetDataLine line;
 
     AudioWorker(String n, Main u) {
         name = n;
@@ -32,12 +32,16 @@ final class AudioWorker extends Thread {
     }
 
     public void run() {
+        String error = null;
         try {
-            Mixer m = null;
+            if (!run) return;
+            Mixer m = null; // NOPMD - borrowed mixer; the worker owns and closes only its capture line.
             for (Mixer.Info i : AudioSystem.getMixerInfo()) if (i.getName().equals(name)) m = AudioSystem.getMixer(i);
+            if (m == null) throw new LineUnavailableException(name);
             AudioFormat f = new AudioFormat(16000, 16, 1, true, false);
             line = (TargetDataLine) m.getLine(new DataLine.Info(TargetDataLine.class, f));
             line.open(f, Dsp.FFT_SIZE * 2);
+            if (!run) return;
             line.start();
             byte[] b = new byte[Dsp.HOP_SIZE * 2];
             double[] ring = new double[Dsp.FFT_SIZE];
@@ -54,24 +58,26 @@ final class AudioWorker extends Thread {
                 for (double sample : chunk) {
                     if (fill < Dsp.FFT_SIZE) ring[fill++] = sample;
                     if (fill == Dsp.FFT_SIZE) {
-                        ui.update(e.process(ring.clone()), Dsp.HOP_SIZE);
+                        ui.update(this, e.process(ring.clone()));
                         System.arraycopy(ring, Dsp.HOP_SIZE, ring, 0, Dsp.FFT_SIZE - Dsp.HOP_SIZE);
                         fill = Dsp.FFT_SIZE - Dsp.HOP_SIZE;
                     }
                 }
             }
         } catch (Exception ex) {
-            ui.error(ex.toString());
+            if (run) error = ex.toString();
         } finally {
-            if (line != null) {
-                line.stop();
-                line.close();
+            try {
+                if (line != null) line.close();
+            } finally {
+                ui.captureFinished(this, error);
             }
         }
     }
 
     void shutdown() {
         run = false;
-        if (line != null) line.stop();
+        TargetDataLine current = line; // NOPMD - borrowed snapshot; closed below and in run() cleanup.
+        if (current != null) current.close();
     }
 }

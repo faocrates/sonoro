@@ -6,47 +6,36 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.web.WebView?>
 
-<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.co.connectina.sonoro.AboutController">
+<BorderPane stylesheets="@../theme/about.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.co.connectina.sonoro.AboutController">
    <center>
       <BorderPane BorderPane.alignment="CENTER">
          <center>
-            <TabPane BorderPane.alignment="CENTER">
+            <TabPane styleClass="about-tabs" BorderPane.alignment="CENTER">
                <tabs>
-                  <Tab closable="false" text="About">
+                  <Tab closable="false" text="%about.about">
                      <content>
-                        <StackPane>
+                        <StackPane prefWidth="500.0" prefHeight="400.0" styleClass="about-artwork" style="-fx-background-color: #e5c059;">
                            <children>
-                              <ImageView fitHeight="500.0" fitWidth="562.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../image/sonoro-about.png" />
-                                 </image>
-                              </ImageView>
-                              <Label fx:id="nameVersionLabel" style="-fx-text-fill: black; -fx-font-size: 24; -fx-font-weight: bold;">
+                              <VBox style="-fx-background-color: transparent;" alignment="CENTER" spacing="4.0" maxHeight="-Infinity" StackPane.alignment="BOTTOM_CENTER">
                                  <StackPane.margin>
-                                    <Insets top="350.0" />
+                                    <Insets bottom="20.0" left="12.0" right="12.0" />
                                  </StackPane.margin>
-                              </Label>
-                              <Label fx:id="copyLabel" style="-fx-text-fill: black;">
-                                 <StackPane.margin>
-                                    <Insets top="400.0" />
-                                 </StackPane.margin>
-                              </Label>
-                              <Label fx:id="releaseDateLabel" style="-fx-text-fill: black;">
-                                 <StackPane.margin>
-                                    <Insets top="440.0" />
-                                 </StackPane.margin>
-                              </Label>
+                                 <children>
+                                    <Label fx:id="nameVersionLabel" style="-fx-text-fill: black; -fx-font-size: 24; -fx-font-weight: bold;" />
+                                    <Label fx:id="copyLabel" wrapText="true" alignment="CENTER" textAlignment="CENTER" style="-fx-text-fill: black;" />
+                                    <Label fx:id="releaseDateLabel" style="-fx-text-fill: black;" />
+                                 </children>
+                              </VBox>
                            </children>
                         </StackPane>
                      </content>
                   </Tab>
-                  <Tab closable="false" text="Licence">
+                  <Tab closable="false" text="%about.licence">
                     <content>
                         <BorderPane>
                            <center>
@@ -55,32 +44,28 @@
                         </BorderPane>
                     </content>
                   </Tab>
-                  <Tab closable="false" text="Attributions">
+                  <Tab closable="false" text="%about.attributions">
                     <content>
                         <BorderPane BorderPane.alignment="CENTER">
-                        <center>
-                        </center>
                            <center>
                               <TableView fx:id="attriTable" BorderPane.alignment="CENTER">
                                 <columns>
-                                  <TableColumn fx:id="nameColumn" minWidth="100.0" prefWidth="100.0" />
-                                  <TableColumn fx:id="aboutColumn" minWidth="300.0" prefWidth="300.0" />
+                                  <TableColumn fx:id="nameColumn" text="%about.name" minWidth="100.0" prefWidth="100.0" />
+                                  <TableColumn fx:id="aboutColumn" text="%about.description" minWidth="300.0" prefWidth="300.0" />
                                 </columns>
                               </TableView>
                            </center>
                         </BorderPane>
                      </content>
                   </Tab>
-                  <Tab closable="false" text="System">
+                  <Tab closable="false" text="%about.system">
                      <content>
                         <BorderPane BorderPane.alignment="CENTER">
                            <center>
-                           </center>
-                           <center>
                               <TableView fx:id="sysTable" BorderPane.alignment="CENTER">
                                  <columns>
-                                    <TableColumn fx:id="sysNameColumn" minWidth="200.0" prefWidth="200.0" />
-                                    <TableColumn fx:id="sysValueColumn" minWidth="200.0" prefWidth="200.0" />
+                                    <TableColumn fx:id="sysNameColumn" text="%about.property" minWidth="200.0" prefWidth="200.0" />
+                                    <TableColumn fx:id="sysValueColumn" text="%about.value" minWidth="200.0" prefWidth="200.0" />
                                  </columns>
                               </TableView>
                            </center>

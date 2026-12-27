@@ -1,0 +1,124 @@
+[
+  {
+    "label": "Run",
+    "command": "./gradlew run",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Run in Debug Mode",
+    "command": "./gradlew run --debug-jvm",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Build",
+    "command": "./gradlew build",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Clean",
+    "command": "./gradlew clean",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Clean Build",
+    "command": "./gradlew clean build",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Test",
+    "command": "./gradlew test",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Run All Tests (Forced)",
+    "command": "./gradlew test --rerun-tasks",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Debug Tests",
+    "command": "./gradlew test --debug-jvm",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Compile Java",
+    "command": "./gradlew compileJava",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Quality Checks",
+    "command": "./gradlew check",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Dependencies",
+    "command": "./gradlew dependencies",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Available Tasks",
+    "command": "./gradlew tasks --all",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Version",
+    "command": "./gradlew --version",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Stop Daemons",
+    "command": "./gradlew --stop",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Test Current Class",
+    "command": "./gradlew :app:test --tests '*$ZED_STEM'",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Debug Current Class",
+    "command": "./gradlew :app:test --tests '*$ZED_STEM' --debug-jvm --rerun-tasks",
+    "cwd": "$ZED_WORKTREE_ROOT",
+  },
+  {
+    "label": "Gradle: Open Test Report",
+    "command": "firefox \"$ZED_WORKTREE_ROOT/app/build/reports/tests/test/index.html\"",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Compile",
+    "command": "./gradlew :app:compileJava",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "JavaFX: Open in Scene Builder",
+    "command": "/opt/scenebuilder/bin/SceneBuilder \"$ZED_FILE\"",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Java: List Running JVMs",
+    "command": "jcmd -l",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Java: Environment",
+    "command": "java -version && ./gradlew --version",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Release: Prepare Libraries",
+    "command": "./gradlew prepareReleaseLibs",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Release: Build AppImage",
+    "command": "./build-appimage.sh",
+    "cwd": "$ZED_WORKTREE_ROOT/app/src/native/appimage",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Release: Build Windows Installer",
+    "command": "cmd.exe /c build-installer.bat",
+    "cwd": "$ZED_WORKTREE_ROOT/app/src/native/windows-installer",
+    "allow_concurrent_runs": false
+  }
+]

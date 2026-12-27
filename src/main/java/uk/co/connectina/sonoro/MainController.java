@@ -17,107 +17,136 @@
  */
 package uk.co.connectina.sonoro;
 
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
+import java.util.List;
 
-public class MainController implements Initializable {
-
+public class MainController {
     private static final Logger LOGGER = LogManager.getLogger();
     private Main main;
+    private String inputSource;
+    private boolean running;
+    private boolean stopping;
 
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
+    @FXML private Button startButton;
+    @FXML private Button stopButton;
+    @FXML private Button settingsButton;
+    @FXML private ImageView startImage;
+    @FXML private ImageView stopImage;
+    @FXML private ImageView resetImage;
+    @FXML private ImageView settingsImage;
+    @FXML private Label sourceLabel;
+    @FXML private BorderPane mainPane;
+    @FXML private BorderPane rootPane;
+
+    @FXML
+    private void initialize() {
+        setupImages();
         stopButton.setDisable(true);
     }
 
-    public void onAboutAction() {
-        Stage stage = new Stage();
-        stage.getIcons().addAll(Main.ICONS);
-        stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(Main.getStage());
-        Pane aboutPane;
-        FXMLLoader loader = new FXMLLoader(Main.class.getResource("/fxml/about.fxml"));
-        try {
-            aboutPane = loader.load();
-        } catch (IOException e) {
-            LOGGER.error("FXML loading failed.", e);
-            throw new RuntimeException(e);
-        }
-
-        stage.setTitle("About");
-        stage.setScene(new Scene(aboutPane));
-        stage.showAndWait();
+    private void setupImages() {
+        startImage.setImage(FXUtils.getMediumImage("play"));
+        stopImage.setImage(FXUtils.getMediumImage("square"));
+        resetImage.setImage(FXUtils.getMediumImage("rotate-ccw"));
+        settingsImage.setImage(FXUtils.getMediumImage("sliders-horizontal"));
     }
 
     public void setMain(Main main) {
         this.main = main;
-        onRefreshAction();
+        applyPreferences();
     }
 
-    public void onExitAction() {
-        Platform.exit();
+    private void applyPreferences() {
+        List<String> available = AudioSources.discover();
+        if (!running) inputSource = PreferUtils.resolveAudioSource(PreferUtils.getAudioSource(), available);
+        updateSourceState(available);
     }
 
-    public void onRefreshAction() {
-        main.onRefreshAction(sourceCombo);
+    private void updateSourceState(List<String> available) {
+        boolean present = inputSource != null && available.contains(inputSource);
+        String name = inputSource == null || inputSource.isBlank() ? I18NUtils.get("settings.audio.none")
+                : inputSource + (present || running ? "" : " — " + I18NUtils.get("settings.audio.unavailable"));
+        sourceLabel.setText(I18NUtils.format("main.source", name));
+        sourceLabel.getTooltip().setText(sourceLabel.getText());
+        startButton.setDisable(running || !present);
+        stopButton.setDisable(!running || stopping);
     }
 
-    public void onStartAction() {
-        if (sourceCombo.getValue() != null) {
-            main.onStartAction(sourceCombo.getValue());
-            startButton.setDisable(true);
-            stopButton.setDisable(false);
+    @FXML
+    private void onSettingsAction() {
+        try {
+            FXMLLoader loader = FXUtils.loadFXML("settings");
+            Stage stage = FXUtils.createDialog(main.getStage(), loader.getRoot(), I18NUtils.get("settings.title"));
+            SettingsController controller = loader.getController();
+            controller.setStage(stage, inputSource, running);
+            stage.setMinWidth(540);
+            stage.showAndWait();
+            if (controller.isApplied()) {
+                FXUtils.applyTheme(rootPane.getScene());
+                setupImages();
+                applyPreferences();
+            }
+        } catch (IOException e) {
+            LOGGER.error("FXML loading failed.", e);
+            Main.showErrorDialog(main.getStage(), I18NUtils.get("app.fxml_load_error"), e.getMessage());
         }
     }
 
-    public void onStopAction() {
-        main.onStopAction();
-        startButton.setDisable(false);
-        stopButton.setDisable(true);
+    @FXML
+    private void onAboutAction() {
+        try {
+            FXMLLoader loader = FXUtils.loadFXML("about");
+            Stage stage = FXUtils.createDialog(main.getStage(), loader.getRoot(), I18NUtils.get("about.about"));
+            ((AboutController) loader.getController()).setStage(stage);
+            stage.showAndWait();
+        } catch (IOException e) {
+            LOGGER.error("FXML loading failed.", e);
+            Main.showErrorDialog(main.getStage(), I18NUtils.get("app.fxml_load_error"), e.getMessage());
+        }
     }
 
-    public void onResetAction() {
+    @FXML
+    private void onExitAction() {
+        main.handleCloseRequest();
+    }
+
+    @FXML
+    private void onStartAction() {
+        List<String> available = AudioSources.discover();
+        if (!running && available.contains(inputSource)) {
+            main.onStartAction(inputSource);
+            running = true;
+        }
+        updateSourceState(available);
+    }
+
+    @FXML
+    private void onStopAction() {
+        stopping = true;
+        stopButton.setDisable(true);
+        main.onStopAction();
+    }
+
+    void onCaptureStopped() {
+        running = false;
+        stopping = false;
+        updateSourceState(AudioSources.discover());
+    }
+
+    @FXML
+    private void onResetAction() {
         main.onResetAction();
     }
 
-    public BorderPane getMainPane() {
-        return mainPane;
-    }
-
-    public BorderPane getRootPane() {
-        return rootPane;
-    }
-
-    @FXML
-    private Button refreshButton;
-    @FXML
-    private Button startButton;
-    @FXML
-    private Button stopButton;
-    @FXML
-    private Button resetButton;
-    @FXML
-    private Button aboutButton;
-    @FXML
-    private ComboBox<String> sourceCombo;
-    @FXML
-    private BorderPane mainPane;
-    @FXML
-    private BorderPane rootPane;
-
+    public BorderPane getMainPane() { return mainPane; }
 }

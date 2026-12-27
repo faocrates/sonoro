@@ -1,0 +1,734 @@
+/* Catppuccin Mocha Theme - JavaFX Dark Theme */
+
+.root {
+    -fx-font-family: "Ubuntu";
+    -fx-font-size: 13;
+}
+
+.regular-large {
+    -fx-font-family: "Ubuntu";
+    -fx-font-size: 18;
+}
+
+.regular-bold-large {
+    -fx-font-family: "Ubuntu";
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+}
+
+.regular-bold {
+    -fx-font-family: "Ubuntu";
+    -fx-font-weight: bold;
+}
+
+.mono-large {
+    -fx-font-family: "Ubuntu Mono";
+    -fx-font-size: 18;
+}
+
+.mono-bold-large {
+    -fx-font-family: "Ubuntu Mono";
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+}
+
+.mono {
+    -fx-font-family: "Ubuntu Mono";
+}
+
+.mono-bold {
+    -fx-font-family: "Ubuntu Mono";
+    -fx-font-weight: bold;
+}
+
+.table-view .table-cell {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.radio-button > .radio {
+    -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+}
+
+/* Focused state: draw an internal highlight */
+.radio-button:focused > .radio {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: -fx-focus-color;
+}
+
+.radio-button:selected > .radio {
+    -fx-background-color: -fx-focus-color, #cdd6f4;
+    -fx-background-insets: 6, 3.5;
+    -fx-background-radius: 50%, 50%;
+}
+
+/* Additional CSS for TableView alternate row highlighting */
+
+/* Odd rows (1st, 3rd, 5th, etc.) - slightly lighter background */
+.table-view .table-row-cell:filled:odd {
+    -fx-background-color: #313244;
+}
+
+/* Even rows (2nd, 4th, 6th, etc.) - default background */
+.table-view .table-row-cell:filled:even {
+    -fx-background-color: #1e1e2e;
+}
+
+/* Maintain hover effects on both odd and even rows */
+.table-view .table-row-cell:filled:odd:hover {
+    -fx-background-color: #45475a;
+}
+
+.table-view .table-row-cell:filled:even:hover {
+    -fx-background-color: #45475a;
+}
+
+/* Maintain selection effects on both odd and even rows */
+.table-view .table-row-cell:filled:odd:selected {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+.table-view .table-row-cell:filled:even:selected {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+.table-view .table-row-cell:filled:odd:selected:hover {
+    -fx-background-color: #5C79A8;
+}
+
+.table-view .table-row-cell:filled:even:selected:hover {
+    -fx-background-color: #5C79A8;
+}
+
+/* Root color definitions */
+.root {
+    /* Base colors */
+    -fx-base: #1e1e2e;
+    -fx-background: #11111b;
+    -fx-control-inner-background: #45475a;
+    -fx-control-inner-background-alt: #1e1e2e;
+
+    /* Text colors */
+    -fx-text-base-color: #cdd6f4;
+    -fx-text-background-color: #cdd6f4;
+    -fx-text-inner-color: #cdd6f4;
+    -fx-text-fill: #cdd6f4;
+
+    /* Selection colors */
+    -fx-selection-bar: #4B638A;
+    -fx-selection-bar-non-focused: #585b70;
+
+    /* Focus colors */
+    -fx-focus-color: #4B638A;
+    -fx-focused-text-base-color: #cdd6f4;
+    -fx-focused-base: #45475a;
+
+    /* Accent colors */
+    -fx-accent: #4B638A;
+    -fx-default-button: #4B638A;
+
+    /* Border and shadow colors */
+    -fx-shadow-highlight-color: #45475a;
+    -fx-outer-border: #585b70;
+    -fx-inner-border: #6c7086;
+    -fx-inner-border-horizontal: #6c7086;
+    -fx-inner-border-bottomup: #6c7086;
+
+    /* Body color for various backgrounds */
+    -fx-body-color: #1e1e2e;
+    -fx-cell-hover-color: #45475a;
+    -fx-cell-focus-inner-border: #4B638A;
+
+    /* Mark colors for checkboxes, radio buttons */
+    -fx-mark-color: #cdd6f4;
+    -fx-mark-highlight-color: #cdd6f4;
+
+    /* Hover colors */
+    -fx-hover-base: #45475a;
+    -fx-pressed-base: #585b70;
+}
+
+/* Window and Scene backgrounds */
+.scene {
+    -fx-background-color: #11111b;
+}
+
+/* Panels and Panes */
+.pane, .anchor-pane, .border-pane, .flow-pane, .grid-pane, .h-box, .v-box, .stack-pane, .tile-pane {
+    -fx-background-color: #1e1e2e;
+}
+
+/* Labels */
+.label {
+    -fx-text-fill: #cdd6f4;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+    -fx-text-fill: #cdd6f4;
+}
+
+.button:hover {
+    -fx-background-color: #45475a;
+    -fx-border-color: #6c7086;
+}
+
+.button:pressed {
+    -fx-background-color: #24273a;
+    -fx-border-color: #585b70;
+}
+
+.button:focused {
+    -fx-border-color: #4B638A;
+}
+
+.button:default {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+.button:default:hover {
+    -fx-background-color: #5C79A8;
+}
+
+/* ToggleButton - Fixed styling for better appearance and no height jumping */
+.toggle-button {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+    -fx-text-fill: #cdd6f4;
+}
+
+.toggle-button:hover {
+    -fx-background-color: #45475a;
+    -fx-border-color: #6c7086;
+}
+
+.toggle-button:pressed {
+    -fx-background-color: #24273a;
+    -fx-border-color: #585b70;
+}
+
+.toggle-button:selected {
+    -fx-background-color: #4B638A;
+    -fx-border-color: #4B638A;
+    -fx-text-fill: #1e1e2e;
+}
+
+.toggle-button:selected:hover {
+    -fx-background-color: #5C79A8;
+    -fx-border-color: #5C79A8;
+}
+
+.toggle-button:selected:pressed {
+    -fx-background-color: #a6adc8;
+    -fx-border-color: #4B638A;
+}
+
+.toggle-button:focused {
+    -fx-border-color: #4B638A;
+}
+
+.toggle-button:selected:focused {
+    -fx-border-color: #f5c2e7;
+}
+
+/* Text Input Controls */
+.text-field, .text-area, .password-field {
+    -fx-background-color: #45475a;
+    -fx-border-color: #585b70;
+    -fx-text-fill: #cdd6f4;
+    -fx-prompt-text-fill: #9399b2;
+}
+
+.text-field:focused, .text-area:focused, .password-field:focused {
+    -fx-border-color: #4B638A;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #cdd6f4;
+    -fx-background-color: #1e1e2e;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #45475a;
+}
+
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #1e1e2e;
+}
+
+/* ListView */
+.list-view {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+    -fx-selection-bar: #4B638A;
+}
+
+.list-view .list-cell {
+    -fx-background-color: #1e1e2e;
+    -fx-text-fill: #cdd6f4;
+    -fx-border-color: transparent;
+}
+
+.list-view .list-cell:hover {
+    -fx-background-color: #45475a;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #1e1e2e;
+}
+
+/* TreeView */
+.tree-view {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+}
+
+.tree-view .tree-cell {
+    -fx-background-color: #1e1e2e;
+    -fx-text-fill: #cdd6f4;
+}
+
+.tree-view .tree-cell:hover {
+    -fx-background-color: #45475a;
+}
+
+.tree-view .tree-cell:selected {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #1e1e2e;
+}
+
+/* TableView */
+.table-view {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+    -fx-selection-bar: #4B638A;
+    -fx-selection-bar-non-focused: #585b70;
+}
+
+.table-view .column-header {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+    -fx-text-fill: #cdd6f4;
+}
+
+.table-view .table-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cdd6f4;
+    -fx-border-color: #585b70;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: transparent;
+}
+
+.table-view .table-row-cell:filled {
+    -fx-background-color: transparent;
+}
+
+.table-view .table-row-cell:filled:hover {
+    -fx-background-color: #45475a;
+}
+
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+.table-view .table-row-cell:filled:selected:focused {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+.table-view .table-row-cell:filled:selected:hover {
+    -fx-background-color: #5C79A8;
+}
+
+.table-view .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #cdd6f4;
+}
+
+.table-view .table-row-cell:filled:hover .table-cell {
+    -fx-background-color: transparent;
+}
+
+.table-view .table-row-cell:filled:selected .table-cell {
+    -fx-background-color: transparent;
+}
+
+/* TabPane */
+.tab-pane {
+    -fx-background-color: #1e1e2e;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: #11111b;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+    -fx-text-fill: #cdd6f4;
+}
+
+.tab-pane .tab:selected,
+.tab-pane .tab:selected .tab-label {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+.tab-pane .tab:hover,
+.tab-pane .tab:hover .tab-label {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+}
+
+/* Hyperlink */
+.hyperlink {
+    -fx-text-fill: #fab387;
+}
+
+/* CheckBox */
+.check-box {
+    -fx-text-fill: #cdd6f4;
+}
+
+.check-box .box {
+    -fx-background-color: #45475a;
+    -fx-border-color: #585b70;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #cdd6f4;
+}
+
+.check-box:focused .box {
+    -fx-border-color: #4B638A;
+}
+
+/* RadioButton */
+.radio-button {
+    -fx-text-fill: #cdd6f4;
+}
+
+.radio-button .radio {
+    -fx-background-color: #45475a;
+    -fx-border-color: #585b70;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: #cdd6f4;
+}
+
+.radio-button:focused .radio {
+    -fx-border-color: #4B638A;
+}
+
+/* Slider */
+.slider {
+    -fx-background-color: #1e1e2e;
+}
+
+.slider .track {
+    -fx-background-color: #585b70;
+}
+
+.slider .thumb {
+    -fx-background-color: #6c7086;
+    -fx-border-color: #9399b2;
+}
+
+.slider:focused .thumb {
+    -fx-border-color: #4B638A;
+}
+
+/* ProgressBar */
+.progress-bar {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #1e1e2e;
+}
+
+/* ScrollBar */
+.scroll-bar {
+    -fx-background-color: #1e1e2e;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #6c7086;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #9399b2;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #11111b;
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-background-color: #cdd6f4;
+}
+
+/* MenuBar */
+.menu-bar {
+    -fx-background-color: #11111b;
+    -fx-border-color: #585b70;
+}
+
+.menu-bar .menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cdd6f4;
+}
+
+/* Top-level menu hover */
+.menu-bar .menu:hover {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+/* Top-level menu when showing (open) */
+.menu-bar .menu:showing {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+/* Prevent the label inside menu-bar menus from painting a box */
+.menu-bar .menu .label {
+    -fx-background-color: transparent;
+    -fx-text-fill: inherit;
+}
+
+/* ContextMenu */
+.context-menu {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+}
+
+/* MenuItem */
+.menu-item {
+    -fx-background-color: #1e1e2e;
+    -fx-text-fill: #cdd6f4;
+}
+
+/* Hover / Focused state */
+.menu-item:hover,
+.menu-item:focused {
+    -fx-background-color: #4B638A;
+    -fx-text-fill: #cdd6f4;
+}
+
+/* Ensure label inside menu item doesn’t keep its own bg */
+.menu-item .label {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-text-fill: inherit;
+}
+
+/* Hovered / focused label text should match parent */
+.menu-item:hover .label,
+.menu-item:focused .label {
+    -fx-text-fill: #1e1e2e;
+}
+
+/* ToolBar - Fixed to prevent height jumping */
+.tool-bar {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+}
+
+/* ToolBar buttons - ensure consistent sizing */
+.tool-bar .button {
+    -fx-background-color: #363a4f;
+    -fx-border-color: transparent;
+    -fx-text-fill: #cdd6f4;
+}
+
+.tool-bar .button:hover {
+    -fx-background-color: #45475a;
+    -fx-border-color: #6c7086;
+}
+
+.tool-bar .button:pressed {
+    -fx-background-color: #24273a;
+    -fx-border-color: #585b70;
+}
+
+.tool-bar .button:focused {
+    -fx-border-color: #4B638A;
+}
+
+/* ToolBar toggle buttons - ensure consistent sizing and better visual feedback */
+.tool-bar .toggle-button {
+    -fx-background-color: #363a4f;
+    -fx-border-color: transparent;
+    -fx-text-fill: #cdd6f4;
+}
+
+.tool-bar .toggle-button:hover {
+    -fx-background-color: #45475a;
+    -fx-border-color: #6c7086;
+}
+
+.tool-bar .toggle-button:pressed {
+    -fx-background-color: #24273a;
+    -fx-border-color: #585b70;
+}
+
+.tool-bar .toggle-button:selected {
+    -fx-background-color: #4B638A;
+    -fx-border-color: #4B638A;
+    -fx-text-fill: #1e1e2e;
+}
+
+.tool-bar .toggle-button:selected:hover {
+    -fx-background-color: #5C79A8;
+    -fx-border-color: #5C79A8;
+}
+
+.tool-bar .toggle-button:selected:pressed {
+    -fx-background-color: #a6adc8;
+    -fx-border-color: #4B638A;
+}
+
+.tool-bar .toggle-button:focused {
+    -fx-border-color: #4B638A;
+}
+
+.tool-bar .toggle-button:selected:focused {
+    -fx-border-color: #f5c2e7;
+}
+
+/* Separator */
+.separator {
+    -fx-background-color: #585b70;
+}
+
+/* Toolbar separator - 1px width */
+.separator {
+    -fx-background-color: #585b70;
+    -fx-padding: 0;
+    -fx-pref-width: 1px;
+}
+
+.separator .line {
+    -fx-background-color: #585b70;
+    -fx-border-width: 0;
+    -fx-pref-width: 1px;
+}
+
+/* TitledPane */
+.titled-pane {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+}
+
+.titled-pane .title {
+    -fx-background-color: #363a4f;
+    -fx-text-fill: #cdd6f4;
+}
+
+.titled-pane .content {
+    -fx-background-color: #1e1e2e;
+}
+
+/* Accordion */
+.accordion {
+    -fx-background-color: #1e1e2e;
+}
+
+/* SplitPane */
+.split-pane {
+    -fx-background-color: #1e1e2e;
+}
+
+.split-pane .split-pane-divider {
+    -fx-background-color: #585b70;
+}
+
+/* Spinner */
+.spinner {
+    -fx-background-color: #45475a;
+    -fx-border-color: #585b70;
+}
+
+.spinner .text-field {
+    -fx-background-color: #45475a;
+    -fx-text-fill: #cdd6f4;
+}
+
+.spinner .increment-arrow-button, .spinner .decrement-arrow-button {
+    -fx-background-color: #363a4f;
+}
+
+/* DatePicker */
+.date-picker {
+    -fx-background-color: #45475a;
+    -fx-border-color: #585b70;
+}
+
+.date-picker .text-field {
+    -fx-background-color: #45475a;
+    -fx-text-fill: #cdd6f4;
+}
+
+.date-picker-popup {
+    -fx-background-color: #1e1e2e;
+    -fx-border-color: #585b70;
+}
+
+/* ColorPicker */
+.color-picker {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+}
+
+/* ChoiceBox */
+.choice-box {
+    -fx-background-color: #363a4f;
+    -fx-border-color: #585b70;
+    -fx-text-fill: #cdd6f4;
+}
+
+.choice-box:hover {
+    -fx-background-color: #45475a;
+}
+
+/* Tooltip */
+.tooltip {
+    -fx-background-color: #45475a;
+    -fx-text-fill: #cdd6f4;
+    -fx-border-color: #6c7086;
+}
