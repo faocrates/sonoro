@@ -1,0 +1,23 @@
+[
+  {
+    "adapter": "Java",
+    "request": "launch",
+    "label": "Java: Launch Debugger",
+    "stopOnEntry": true,
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "adapter": "Java",
+    "request": "attach",
+    "label": "Java: Attach Debugger",
+    "hostName": "localhost",
+    "port": 5005
+  },
+  {
+    "adapter": "Java",
+    "request": "attach",
+    "label": "Gradle: Attach to Unit Tests",
+    "hostName": "localhost",
+    "port": 5005
+  }
+]

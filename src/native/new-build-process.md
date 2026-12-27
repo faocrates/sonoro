@@ -18,8 +18,8 @@ src/native/
   release-libs/
     README.md
     sonoro.jar               Generated application JAR
-    log4j-api-2.25.5.jar      Generated from Gradle dependencies
-    log4j-core-2.25.5.jar
+    log4j-api-2.25.6.jar      Generated from Gradle dependencies
+    log4j-core-2.25.6.jar
     SHA256SUMS               Generated hashes of precisely the staged JARs
   appimage/
     build-appimage.sh
@@ -33,6 +33,10 @@ src/native/
   build-appimage.sh          Compatibility wrapper for the old path
   build-installer.bat        Compatibility wrapper for the old path
 ```
+
+The original top-level `src/native/release-output/` directory is obsolete and may be removed if it contains only an old generated runtime. The current builder uses `src/native/appimage/release-output/Sonoro/`, matching the Picondo appimage layout; do not confuse it with the shared `release-libs/` input directory.
+
+All application launch paths (Gradle run/runSonoro, Linux launcher, Windows batch and compiled GUI launcher) explicitly enable compact object headers with `-XX:+UseCompactObjectHeaders`. This is the application JVM option, not a Gradle daemon setting. A changed native launch option requires repackaging; rebuild the Windows EXE from the updated C source.
 
 ## 1. Prepare release JARs on Linux (apollo)
 

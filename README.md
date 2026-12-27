@@ -14,6 +14,16 @@ An open source software tool for estimating the audio-band signal-to-noise ratio
 - In **Settings → Customisation**, select or clear **Dark theme** to switch appearance immediately on OK, or choose English, Ελληνικά, Italiano, Deutsch, Español or Français. The language changes after restarting Sonoro. Cancel discards changes.
 - Use **File → Exit** or the window close button to exit. **Help → About** contains version/build details, the licence, credits and system information. 
 
+## Application logs
+
+Sonoro writes timestamped application logs to the same type of per-user location as Picondo:
+
+- Windows: `%APPDATA%\Sonoro\logs\sonoro.log` (falls back to the user profile's AppData/Roaming directory).
+- Linux: `${XDG_DATA_HOME:-$HOME/.local/share}/sonoro/logs/sonoro.log`.
+- macOS: `~/Library/Logs/Sonoro/sonoro.log`.
+
+Logs roll daily or at 10 MB, with archived Sonoro logs older than seven days removed during rollover. The Windows GUI launcher's separate JVM stderr log remains at `%USERPROFILE%\.sonoro\jvm-stderr.log`. It is replaced on each launch. See [development and release](docs/development-guide.md) for diagnostic details.
+
 ## Copyright and Licence
 
 Copyright (C) 2026 Dr Christos Bohoris. Licensed under GNU General Public License v3.0 (GPL-3.0).

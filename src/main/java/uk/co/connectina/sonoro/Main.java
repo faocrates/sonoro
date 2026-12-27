@@ -43,6 +43,13 @@ import org.apache.logging.log4j.Logger;
 
 public class Main extends Application {
 
+    private static final Logger LOGGER = initialiseLogger();
+
+    private static Logger initialiseLogger() {
+        LogPathUtils.initialiseLogPath();
+        return LogManager.getLogger(Main.class);
+    }
+
     public static final ObservableList<Image> ICONS = FXCollections.observableArrayList(
         new Image(Main.class.getResourceAsStream("/image/icon/sonoro-256.png")),
         new Image(Main.class.getResourceAsStream("/image/icon/sonoro-128.png")),
@@ -78,7 +85,6 @@ public class Main extends Application {
     private Stage mainStage;
     private boolean closing;
     private boolean stopping;
-    private static final Logger LOGGER = LogManager.getLogger();
     private static final Properties BUILD_INFO = loadBuildInfo();
     public static final String APP_DATE = BUILD_INFO.getProperty("app.date", "unknown");
     public static final String APP_BUILD = BUILD_INFO.getProperty("app.build", "0");
@@ -105,6 +111,7 @@ public class Main extends Application {
 
     @Override
     public void init() {
+        LOGGER.info("Sonoro {} (build {}-{}) starting", APP_VERSION, APP_DATE, APP_BUILD);
         Locale locale = PreferUtils.getLanguage().locale();
         Locale.setDefault(locale);
         I18NUtils.initialise(locale);
@@ -223,6 +230,7 @@ public class Main extends Application {
         historyTimeAxis.setLowerBound(0);
         historyTimeAxis.setUpperBound(HISTORY_WINDOW_SECONDS);
         status.setText(I18NUtils.get("main.establishing"));
+        LOGGER.info("Starting audio capture");
         worker = new AudioWorker(inputSource, this);
         worker.start();
     }
@@ -334,6 +342,11 @@ public class Main extends Application {
             worker = null;
             stopping = false;
             mainController.onCaptureStopped();
+            if (error == null) {
+                LOGGER.info("Audio capture stopped");
+            } else {
+                LOGGER.error("Audio capture failed: {}", error);
+            }
             status.setText(error == null ? I18NUtils.get("main.stopped")
                     : I18NUtils.format("main.error", error));
         });
@@ -362,6 +375,7 @@ public class Main extends Application {
     public void stop() {
         closing = true;
         stopCapture();
+        LOGGER.info("Sonoro stopped");
     }
 
     public static void main(String[] args) {
