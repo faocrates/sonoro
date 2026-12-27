@@ -37,7 +37,7 @@ val releaseVersion = providers.gradleProperty("version").orNull
 val appVersion = releaseVersion ?: versionPart
 version = releaseVersion ?: "$versionPart-${buildDate.format(DateTimeFormatter.BASIC_ISO_DATE)}-$buildNumber"
 
-val displayBuildDate = buildDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"))
+val displayBuildDate = buildDate.format(DateTimeFormatter.BASIC_ISO_DATE)
 val generatedVersionDir = layout.buildDirectory.dir("generated/sonoro-version")
 val generateVersionProperties = tasks.register("generateVersionProperties") {
     val outputFile = generatedVersionDir.map { it.file("version.properties") }
